@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vital-Link | User Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --primary: #d63031; --dark: #2d3436; --bg: #f8f9fa; }
+        
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); margin: 0; padding: 20px; }
+
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        /* Navigation Header */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+            padding: 8px 15px;
+            border-radius: 8px;
+            background: #f1f3f5;
+        }
+
+        .back-link:hover { background: var(--dark); color: white; transform: translateX(-5px); }
+
+        /* Grid Layout */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 25px;
+        }
+
+        .card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+
+        /* QR Section */
+        .qr-card { text-align: center; }
+        .qr-img {
+            width: 100%;
+            max-width: 220px;
+            border: 8px solid var(--bg);
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        /* Form Sections */
+        .section-title {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin: 25px 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #fff5f5;
+            padding-bottom: 8px;
+        }
+
+        .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
+        
+        label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.85rem; color: #636e72; }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #f1f3f5;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 0.95rem;
+        }
+
+        input:focus { border-color: var(--primary); outline: none; background: #fffdfd; }
+
+        .btn-update {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn-update:hover { background: #b71c1c; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(214, 48, 49, 0.3); }
+
+        @media (max-width: 850px) { .dashboard-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div class="top-nav" style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: #fff; margin-bottom: 20px; border-radius: 10px; position: relative; z-index: 999;">
+    
+    <a href="/" style="display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; background: #2d3436; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; cursor: pointer !important;">
+        <i class="fas fa-arrow-left"></i> GO BACK TO HOME
+    </a>
+
+    <div style="text-align: right;">
+        <span style="font-size: 0.8rem; color: #b2bec3;">User Profile</span>
+        <strong style="display: block; color: #d63031;">@{{ username }}</strong>
+    </div>
+</div>
+
+    <div class="dashboard-grid">
+        
+        <div class="card qr-card">
+            <h2 style="margin:0;"><i class="fas fa-qrcode"></i> Your QR ID</h2>
+            <p style="color: #636e72; font-size: 0.85rem; margin-top: 10px;">
+                Rescuers will scan this to see your medical and location details.
+            </p>
+            
+            <img src="{{ url_for('static', filename='qrcodes/' + qr_img) }}" class="qr-img" alt="Emergency QR">
+            
+            <a href="{{ url_for('static', filename='qrcodes/' + qr_img) }}" download class="btn-update">
+                <i class="fas fa-download"></i> Download PNG
+            </a>
+
+            <div style="margin-top: 30px; text-align: left; padding: 15px; background: #fcfcfc; border-radius: 10px; border: 1px solid #eee;">
+                <span style="font-size: 0.75rem; color: #b2bec3; text-transform: uppercase; font-weight: bold;">Quick Stats</span>
+                <p style="margin: 5px 0; font-size: 0.9rem;"><strong>Status:</strong> Active ✅</p>
+                <p style="margin: 0; font-size: 0.9rem;"><strong>ID Type:</strong> Emergency Medical</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <form action="/update_info" method="POST">
+                
+                <div class="section-title" style="margin-top: 0;"><i class="fas fa-file-medical"></i> Medical Information</div>
+                <div class="input-row">
+                    <div>
+                        <label>Blood Group</label>
+                        <select name="blood_group">
+                            {% for bg in ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'] %}
+                            <option value="{{ bg }}" {% if med and med[1] == bg %}selected{% endif %}>{{ bg }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div>
+                        <label>Allergies</label>
+                        <input type="text" name="allergies" value="{{ med[2] if med else '' }}" placeholder="None or list items">
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div>
+                        <label>Chronic Conditions</label>
+                        <input type="text" name="conditions" value="{{ med[3] if med else '' }}" placeholder="e.g. Asthma">
+                    </div>
+                    <div>
+                        <label>Medications</label>
+                        <input type="text" name="medications" value="{{ med[4] if med else '' }}" placeholder="Current meds">
+                    </div>
+                </div>
+
+                <div class="section-title"><i class="fas fa-phone-alt"></i> Emergency Contact</div>
+                <div class="input-row">
+                    <div>
+                        <label>Full Name</label>
+                        <input type="text" name="contact_name" value="{{ contact[1] if contact else '' }}" required>
+                    </div>
+                    <div>
+                        <label>Contact Phone</label>
+                        <input type="tel" name="phone" value="{{ contact[2] if contact else '' }}" required>
+                    </div>
+                </div>
+                <div>
+                    <label>Relationship</label>
+                    <input type="text" name="relation" value="{{ contact[3] if contact else '' }}" placeholder="e.g. Brother, Parent">
+                </div>
+
+                <button type="submit" class="btn-update">
+                    <i class="fas fa-save"></i> Update Profile & QR Data
+                </button>
+
+                <div style="margin-top: 20px; text-align: center;">
+                    <a href="/logout" style="color: #b2bec3; font-size: 0.85rem; text-decoration: none;">
+                        <i class="fas fa-sign-out-alt"></i> Logout from Vital-Link
+                    </a>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

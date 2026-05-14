@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMERGENCY PROFILE: {{ username }}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --danger: #d63031; --dark: #2d3436; --white: #ffffff; --gray: #f8f9fa; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--danger); margin: 0; padding: 15px; }
+        
+        .emergency-container {
+            background: var(--white);
+            width: 100%;
+            max-width: 480px;
+            border-radius: 30px;
+            margin: 0 auto;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .header { background: var(--dark); color: white; padding: 30px 20px; text-align: center; }
+        .header i { font-size: 3rem; color: var(--danger); margin-bottom: 10px; }
+        
+        .blood-banner {
+            background: #fff5f5;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid #eee;
+        }
+        .blood-type { font-size: 3.5rem; font-weight: 900; color: var(--danger); margin: 0; }
+
+        .info-grid { padding: 25px; }
+        .section-label { 
+            font-size: 0.75rem; font-weight: 800; color: #b2bec3; 
+            text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 5px;
+        }
+        .data-box { margin-bottom: 25px; }
+        .value { font-size: 1.1rem; color: var(--dark); font-weight: 600; }
+
+        /* Location Card */
+        .location-card {
+            background: var(--gray);
+            margin: 0 25px 25px 25px;
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid #eee;
+        }
+
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: #27ae60;
+            color: white;
+            text-decoration: none;
+            padding: 20px;
+            margin: 0 25px 25px 25px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.3rem;
+            box-shadow: 0 10px 20px rgba(39, 174, 96, 0.2);
+        }
+
+        .alert-box {
+            background: #fff3cd;
+            color: #856404;
+            padding: 12px;
+            border-radius: 12px;
+            border-left: 5px solid #fdcb6e;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="emergency-container">
+    <div class="header">
+        <i class="fas fa-hospital-symbol"></i>
+        <h1 style="margin:0; font-size: 1.4rem;">EMERGENCY MEDICAL ID</h1>
+        <p style="color: #b2bec3; margin-top: 5px;">Subject: @{{ username }}</p>
+    </div>
+
+    {% if data %}
+    <div class="blood-banner">
+        <span class="section-label">Critical Info: Blood Group</span>
+        <p class="blood-type">{{ data[0] }}</p>
+    </div>
+
+    <div class="info-grid">
+        <div class="data-box">
+            <span class="section-label"><i class="fas fa-biohazard"></i> Allergies / Risks</span>
+            <div class="value {% if data[1] != 'None' and data[1] != '' %}alert-box{% endif %}">
+                {{ data[1] if data[1] else 'None Reported' }}
+            </div>
+        </div>
+
+        <div class="data-box">
+            <span class="section-label"><i class="fas fa-notes-medical"></i> Medical Conditions</span>
+            <p class="value">{{ data[2] if data[2] else 'No known conditions' }}</p>
+        </div>
+    </div>
+
+    <div class="location-card">
+        <span class="section-label"><i class="fas fa-map-marker-alt"></i> Home Identity</span>
+        <p class="value" style="margin: 5px 0;">{{ data[7] }}, {{ data[8] }}</p> <p style="font-size: 0.9rem; color: #636e72; margin-top: 5px;">
+            <strong>Landmark:</strong> {{ data[9] }}<br>
+            <strong>Police Jurisdiction:</strong> {{ data[10] }}
+        </p>
+    </div>
+
+    <a href="tel:{{ data[5] }}" class="contact-btn">
+        <i class="fas fa-phone-alt"></i> CALL FAMILY: {{ data[4] }}
+    </a>
+    {% else %}
+    <div style="padding: 60px 20px; text-align: center;">
+        <i class="fas fa-user-slash fa-3x" style="color: #eee; margin-bottom: 20px;"></i>
+        <h3>Incomplete Profile</h3>
+        <p style="color: #b2bec3;">The user has not completed their medical records yet.</p>
+    </div>
+    {% endif %}
+
+    <p style="text-align: center; color: #b2bec3; font-size: 0.7rem; padding-bottom: 20px; text-transform: uppercase;">
+        Secure Data via Vital-Link Protocol
+    </p>
+</div>
+
+</body>
+</html>
